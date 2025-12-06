@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Website Alert System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Stylish font -->
+  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- 🔐 LOGIN PAGE -->
+    <div class="login-page">
+      <h1 class="project-title">Website Alert System</h1>
+      <p class="project-subtitle">
+        Log in to manage website monitoring and instant alerts.
+      </p>
+
+      <section class="card login-card" id="authSection">
+        <h2>Login / Create Account</h2>
+
+        <form id="authForm">
+          <div class="form-control">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" />
+          </div>
+
+          <div class="form-control">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" />
+          </div>
+
+          <div class="form-actions gap">
+            <button type="button" class="btn btn-primary" id="loginBtn">
+              Login
+            </button>
+            <button type="button" class="btn btn-secondary" id="registerBtn">
+              Create Account
+            </button>
+          </div>
+        </form>
+
+        <p id="authMessage" class="form-message"></p>
+      </section>
+    </div>
+
+    <!-- 📊 DASHBOARD PAGE -->
+    <div id="dashboardSection" style="display: none;">
+
+      <!-- Header -->
+      <header class="app-header">
+        <div>
+          <h1>Website Down Alert</h1>
+          <p class="subtitle">
+            Monitor website uptime, response time & get instant alerts.
+          </p>
+        </div>
+        <div class="header-badge">
+          <span class="dot"></span>
+          Monitoring Active
+        </div>
+      </header>
+
+      <!-- Add Website Form -->
+      <section class="card">
+        <h2>Add Website to Monitor</h2>
+        <form id="addWebsiteForm" class="form-grid">
+          <div class="form-control">
+            <label for="name">Website Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="e.g. Company Main Site"
+            />
+          </div>
+          <div class="form-control">
+            <label for="url">Website URL</label>
+            <input
+              type="url"
+              id="url"
+              name="url"
+              placeholder="https://example.com"
+            />
+          </div>
+          <div class="form-control">
+            <label for="interval">Check Interval (seconds)</label>
+            <input
+              type="number"
+              id="interval"
+              name="interval"
+              min="10"
+              value="60"
+            />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Add Website</button>
+          </div>
+        </form>
+        <p id="formMessage" class="form-message"></p>
+      </section>
+
+      <!-- Stats Overview -->
+      <section class="stats-grid">
+        <div class="card stat-card">
+          <p class="stat-label">Total Websites</p>
+          <p id="statTotal" class="stat-value">0</p>
+        </div>
+        <div class="card stat-card">
+          <p class="stat-label">Up</p>
+          <p id="statUp" class="stat-value status-up">0</p>
+        </div>
+        <div class="card stat-card">
+          <p class="stat-label">Down</p>
+          <p id="statDown" class="stat-value status-down">0</p>
+        </div>
+        <div class="card stat-card">
+          <p class="stat-label">Average Uptime</p>
+          <p id="statAvgUptime" class="stat-value">0%</p>
+        </div>
+      </section>
+
+      <!-- Websites Table -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Monitored Websites</h2>
+          <button id="refreshBtn" class="btn btn-secondary">Refresh</button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>URL</th>
+                <th>Status</th>
+                <th>HTTP Code</th>
+                <th>Uptime</th>
+                <th>Response Time</th>
+                <th>Last Checked</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="websitesTableBody">
+              <!-- Rows from JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <p id="tableMessage" class="table-message"></p>
+      </section>
+
+    </div> <!-- /dashboardSection -->
+
+  </div> <!-- /app -->
+
+  <script src="script.js"></script>
+</body>
+</html>

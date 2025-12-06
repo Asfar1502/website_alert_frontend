@@ -1,0 +1,397 @@
+/* RESET */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+}
+
+/* GLOBAL BODY */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+
+  /* Bright modern gradient */
+  background: linear-gradient(135deg, #1a2e4f 0%, #233a63 30%, #1f2f49 70%, #19273f 100%);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: "Urbanist", system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #e5e7eb;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 16px 40px;
+}
+
+/* LOGIN PAGE */
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.project-title {
+  font-size: 38px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  text-align: center;
+  color: #ffffff;
+  letter-spacing: 0.5px;
+  text-shadow: 0 4px 18px rgba(0, 140, 255, 0.4);
+}
+
+.project-subtitle {
+  font-size: 16px;
+  text-align: center;
+  color: #bcc6d6;
+  margin-bottom: 26px;
+}
+
+/* CARD (used for login + dashboard sections) */
+
+.card {
+  background: rgba(15, 23, 42, 0.96);
+  border-radius: 18px;
+  padding: 18px 20px 20px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.8);
+  margin-bottom: 20px;
+}
+
+.card h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+/* LOGIN CARD SPECIAL GLASS EFFECT */
+
+.login-card {
+  width: 100%;
+  max-width: 480px;
+
+  background: rgba(255, 255, 255, 0.07);
+  padding: 32px 38px;
+  border-radius: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(12px);
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35),
+              0 0 40px rgba(0, 120, 255, 0.15);
+
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* HEADER (dashboard) */
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  margin-bottom: 22px;
+}
+
+.app-header h1 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.header-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.header-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #22c55e;
+}
+
+/* FORM */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-control label {
+  font-size: 13px;
+  color: #cbd5f5;
+}
+
+.form-control input {
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.55);
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 14px;
+}
+
+.form-control input:focus {
+  outline: none;
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.5);
+}
+
+.form-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.form-actions.gap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.form-message {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.form-message.error {
+  color: #f97373;
+}
+
+.form-message.success {
+  color: #4ade80;
+}
+
+/* BUTTONS – NEON STYLE */
+
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 9px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.22s ease-out;
+}
+
+.btn:focus {
+  outline: 2px solid rgba(56, 189, 248, 0.7);
+  outline-offset: 2px;
+}
+
+/* Primary – neon blue */
+
+.btn-primary {
+  background: linear-gradient(135deg, #007bff, #00bfff);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 140, 255, 0.45);
+  padding-inline: 24px;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 32px rgba(0, 140, 255, 0.7);
+}
+
+/* Secondary */
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #d0d7e6;
+  padding-inline: 22px;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-3px);
+}
+
+/* Danger (delete) */
+
+.btn-danger {
+  background: rgba(248, 113, 113, 0.15);
+  color: #fecaca;
+  border: 1px solid rgba(248, 113, 113, 0.7);
+}
+
+.btn-danger:hover {
+  background: rgba(220, 38, 38, 0.4);
+}
+
+/* STATS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  text-align: left;
+}
+
+.stat-label {
+  font-size: 13px;
+  color: #9ca3af;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.status-up {
+  color: #22c55e;
+}
+
+.status-down {
+  color: #f97373;
+}
+
+/* TABLE */
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.8);
+}
+
+th {
+  font-weight: 500;
+  color: #9ca3af;
+}
+
+tbody tr:hover {
+  background: rgba(30, 64, 175, 0.3);
+}
+
+.table-message {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* STATUS PILL */
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.status-pill .dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+.status-up-pill {
+  background: rgba(22, 163, 74, 0.18);
+  color: #bbf7d0;
+}
+
+.status-up-pill .dot {
+  background: #22c55e;
+}
+
+.status-down-pill {
+  background: rgba(220, 38, 38, 0.18);
+  color: #fecaca;
+}
+
+.status-down-pill .dot {
+  background: #f97373;
+}
+
+.status-unknown-pill {
+  background: rgba(148, 163, 184, 0.18);
+  color: #e5e7eb;
+}
+
+.status-unknown-pill .dot {
+  background: #9ca3af;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .app-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
